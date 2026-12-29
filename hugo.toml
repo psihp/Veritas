@@ -1,1 +1,7 @@
+baseURL = "https://psihp.github.io/Veritas/"
+languageCode = "en-us"
+title = "Veritas"
+theme = "PaperMod" # Optional, or leave blank if using custom layouts
 
+[params]
+  description = "An open access, zero APC academic journal ensuring data integrity and paying ongoing field-normalized citation royalties funded by institutional memberships."
