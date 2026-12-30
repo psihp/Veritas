@@ -4,7 +4,7 @@ const REGIMES = {
   veritas: {
     revenue: 'Annual institutional memberships, library budgets, and philanthropic endowment reserves (no per-paper fee). [Proposal]',
     failure: 'Consortium free-riding or delayed visibility if a year misses its open-threshold membership target. [Proposal trade-off]',
-    reviewer: 'Paid flat technical stipend (~25% pool) regardless of accept or reject recommendation; signed & auditable. [Proposal]',
+    reviewer: 'Paid flat technical stipend (~25% pool) on accept or reject; initial triage + blind, randomized independent review. [Proposal]',
     equity: 'Day-0 free VoR access for Research4Life Group A & recognized camps; $0 APC worldwide for every author. [Proposal]',
     nodes: [
       { x: 20, w: 152, top: 'FUNDING SOURCE', main: 'Institutional Pool', sub: '+ Reserve & Philanthropy', stroke: '#206556', fill: '#F1F6F4' },

@@ -1,6 +1,6 @@
 const SPECIMENS = {
   behavioral: {
-    routingText: 'Queue: Fast-track to paid technical peer review (2 signed reviewers assigned).',
+    routingText: 'Queue: Cleared initial triage — routed to blind, randomized paid technical review (3–4 independent reviewers).',
     badgeClass: 'status-badge--pass',
     badgeLabel: 'PASS · CHAIN INTACT',
     checks: [

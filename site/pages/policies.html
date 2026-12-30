@@ -1,3 +1,7 @@
+<!-- veritas:meta
+og_title: Editorial Standards, Global Access & Living Governance — Veritas
+og_description: Anti-salami-slicing Complete-Story policy, stricter-than-legacy review rules tied to $0 APCs and Option A royalties (65% first author, 15% main PI), Research4Life regional windows, and auditable policy diffs.
+-->
 <section class="page-header-band">
   <div class="container">
     <p class="section-rubric">
@@ -31,10 +35,67 @@
   </div>
 </section>
 
+<section class="page-section page-section--vellum" id="complete-story-policy">
+  <div class="container">
+    <p class="section-rubric">
+      <span>2.1 &middot; Editorial Policy: Complete-Story Standard &amp; Strict Scrutiny</span>
+      <span class="epistemic-tag epistemic-tag--proposal">[Proposal · Submission Policy]</span>
+    </p>
+    <h2>Binding anti-fragmentation governance and comparative scrutiny rules</h2>
+    <p class="prose">
+      Under Veritas submission policy, manuscripts are evaluated as self-contained scientific contributions with full disclosure of companion drafts and prior preregistrations. Deliberately partitioning a study into incremental follow-ons disqualifies it from peer review until combined into a single auditable dossier.
+    </p>
+
+    <div class="table-scroll" style="margin-top:1.25rem;">
+      <table class="ledger-table">
+        <thead>
+          <tr>
+            <th>Governance Axis</th>
+            <th>Veritas Complete-Story Standard <br><span class="epistemic-tag epistemic-tag--proposal">[Proposal]</span></th>
+            <th>Legacy Flagship Journals <br>(<em>Nature</em>, <em>Science</em>, <em>Cell</em>)</th>
+            <th>Volume-Driven Paid-OA Journals</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="model-name">Publication Unit &amp; Scope</td>
+            <td>Mandatory complete-story synthesis plus related-work disclosure; prohibits salami-slicing into thin increments.</td>
+            <td>High-novelty headline compression; secondary controls and boundary runs often pushed to separate papers or supplements.</td>
+            <td>Least-publishable-unit fragmentation tolerated or incentivized when revenue rises per accepted DOI.</td>
+          </tr>
+          <tr>
+            <td class="model-name">Triage &amp; Reviewer Assignment</td>
+            <td>Multi-evaluator initial triage followed by automated blind, randomized independent allocation (no personal favors or author pools).</td>
+            <td>Bespoke handling-editor selection often informed by author-suggested or institutional-network reviewers.</td>
+            <td>Strained volunteer cascades facing rising submission surges and inconsistent conflict screening.</td>
+          </tr>
+          <tr>
+            <td class="model-name">Methodological &amp; Data Scrutiny</td>
+            <td>Pre-acceptance raw-artifact, provenance, and statistical audit gate exceeding legacy high-impact venues.</td>
+            <td>Selective deep review paired with unverified supplemental PDFs and infrequent full-dataset reruns.</td>
+            <td>Rapid turnaround pressures push statistical and image forensics into post-publication clean-up.</td>
+          </tr>
+          <tr>
+            <td class="model-name">Author &amp; Reviewer Economics</td>
+            <td>$0 APC, flat 25%-pool review stipends, and <a href="{{ROOT}}economics/#author-royalty-split">Option A royalties (65% first author, 15% main PI, 20% co-contributors)</a> rewarding fewer, deeper studies.</td>
+            <td>$0 author royalty; hybrid list APCs reaching $12,850 (2026) and uncompensated faculty peer review.</td>
+            <td>Per-paper APC charges link publisher earnings directly to acceptance count rather than study durability.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="editorial-note">
+      <span class="editorial-note__label">Conflict Recusal, Anonymity &amp; Legal Review &middot; <span class="epistemic-tag epistemic-tag--verify">[TODO(verify) #4]</span></span>
+      Enforcing blind randomized reviewer assignment requires verifiable COI recusals, sealed identity escrow, and disjoint adjudication panels if disputes arise. Review the five-gate respondent protections on <a href="{{ROOT}}accountability/#due-process-flow">Accountability &amp; Due Process</a>, the operational pipeline on <a href="{{ROOT}}verification/#complete-story-scrutiny">Verification &amp; Review Protocol</a>, and open counsel items at <a href="{{ROOT}}research/#todo-verify-4">TODO(verify) #4</a>.
+    </div>
+  </div>
+</section>
+
 <section class="page-section" id="access-horizon">
   <div class="container">
     <p class="section-rubric section-rubric--forest">
-      <span>2.1 &middot; Asymmetric Regional Release Horizon</span>
+      <span>2.2 &middot; Asymmetric Regional Release Horizon</span>
       <span class="epistemic-tag epistemic-tag--proposal">[Proposal anchored to R4L]</span>
     </p>
     <h2>Matching wait windows to institutional purchasing capacity</h2>
@@ -106,7 +167,7 @@
 <section class="page-section page-section--vellum" id="tradeoff-matrix">
   <div class="container">
     <p class="section-rubric section-rubric--slate">
-      <span>2.2 &middot; Comparative Trade-Off Matrix</span>
+      <span>2.3 &middot; Comparative Trade-Off Matrix</span>
       <span class="mono-label">Filter rows to inspect alignment</span>
     </p>
     <h2>Honest trade-offs against Diamond OA, S2O, and APC models</h2>
@@ -177,7 +238,7 @@
 <section class="page-section" id="changelog">
   <div class="container">
     <p class="section-rubric">
-      <span>2.3 &middot; Living Policy Changelog &amp; Open Governance</span>
+      <span>2.4 &middot; Living Policy Changelog &amp; Open Governance</span>
       <span class="epistemic-tag epistemic-tag--proposal">[Proposal]</span>
     </p>
     <h2>Auditable policy diffs replace rigid founding bylaws</h2>
@@ -199,27 +260,33 @@
       </div>
       <div class="diff-lines" id="diff-lines">
         <div class="diff-lines__track">
-          <div class="diff-line diff-line--ctx"><span class="diff-line__num">01</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.royalty_distribution {</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">02</span><span class="diff-line__sym">+</span><span class="diff-line__code">  option_a_default: {</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">03</span><span class="diff-line__sym">+</span><span class="diff-line__code">    first_author: 0.65, main_pi_corr: 0.15,</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">04</span><span class="diff-line__sym">+</span><span class="diff-line__code">    middle_credit: 0.12, data_qa: 0.08</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">05</span><span class="diff-line__sym">+</span><span class="diff-line__code">  }</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">06</span><span class="diff-line__sym">+</span><span class="diff-line__code">  dual_role_overlap_cap: 0.70  # solo: 100% up to R_max</span></div>
-          <div class="diff-line diff-line--ctx"><span class="diff-line__num">07</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
-          <div class="diff-line diff-line--ctx"><span class="diff-line__num">08</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.accountability_and_audits {</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">09</span><span class="diff-line__sym">+</span><span class="diff-line__code">  remedies: [&quot;escrow_setoff&quot;, &quot;contractual_clawback&quot;,</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">10</span><span class="diff-line__sym">+</span><span class="diff-line__code">             &quot;retraction&quot;, &quot;external_referral&quot;]</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">11</span><span class="diff-line__sym">+</span><span class="diff-line__code">  unilateral_seizure_or_prosecution: false  # legal review</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">12</span><span class="diff-line__sym">+</span><span class="diff-line__code">  due_process: [&quot;forensics&quot;, &quot;notice&quot;, &quot;defense&quot;,</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">13</span><span class="diff-line__sym">+</span><span class="diff-line__code">                &quot;adjudication&quot;, &quot;separated_appeal&quot;]</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">14</span><span class="diff-line__sym">+</span><span class="diff-line__code">  public_audit_ledger: [&quot;revenue&quot;, &quot;royalties&quot;, &quot;stipends&quot;,</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">15</span><span class="diff-line__sym">+</span><span class="diff-line__code">    &quot;bounties&quot;, &quot;diy_kits&quot;, &quot;reserves&quot;, &quot;disputes&quot;]</span></div>
-          <div class="diff-line diff-line--ctx"><span class="diff-line__num">16</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
-          <div class="diff-line diff-line--ctx"><span class="diff-line__num">17</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.diy_hardware_kits {</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">18</span><span class="diff-line__sym">+</span><span class="diff-line__code">  tracks: [&quot;esp32_peltier_plate&quot;,</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">19</span><span class="diff-line__sym">+</span><span class="diff-line__code">    &quot;mouse_tracking_reward_rig&quot;, &quot;calibration_qc_jigs&quot;]</span></div>
-          <div class="diff-line diff-line--add"><span class="diff-line__num">20</span><span class="diff-line__sym">+</span><span class="diff-line__code">  licensing: &quot;CERN-OHL v2 + OSHWA; separate safety/IACUC&quot;</span></div>
-          <div class="diff-line diff-line--ctx"><span class="diff-line__num">21</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">01</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.editorial_standard {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">02</span><span class="diff-line__sym">+</span><span class="diff-line__code">  complete_story_only: true  # bans salami-slicing</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">03</span><span class="diff-line__sym">+</span><span class="diff-line__code">  review: &quot;initial_triage + blind_randomized_independent&quot;</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">04</span><span class="diff-line__sym">+</span><span class="diff-line__code">  scrutiny_bar: &quot;stricter_than_legacy_high_impact&quot;</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">05</span><span class="diff-line__sym">+</span><span class="diff-line__code">  incentive_tie: &quot;zero_apc + option_a_65_15_20&quot;</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">06</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">07</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.royalty_distribution {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">08</span><span class="diff-line__sym">+</span><span class="diff-line__code">  option_a_default: {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">09</span><span class="diff-line__sym">+</span><span class="diff-line__code">    first_author: 0.65, main_pi_corr: 0.15,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">10</span><span class="diff-line__sym">+</span><span class="diff-line__code">    middle_credit: 0.12, data_qa: 0.08</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">11</span><span class="diff-line__sym">+</span><span class="diff-line__code">  }</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">12</span><span class="diff-line__sym">+</span><span class="diff-line__code">  dual_role_overlap_cap: 0.70  # solo: 100% up to R_max</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">13</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">14</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.accountability_and_audits {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">15</span><span class="diff-line__sym">+</span><span class="diff-line__code">  remedies: [&quot;escrow_setoff&quot;, &quot;contractual_clawback&quot;,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">16</span><span class="diff-line__sym">+</span><span class="diff-line__code">             &quot;retraction&quot;, &quot;external_referral&quot;]</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">17</span><span class="diff-line__sym">+</span><span class="diff-line__code">  unilateral_seizure_or_prosecution: false  # legal review</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">18</span><span class="diff-line__sym">+</span><span class="diff-line__code">  due_process: [&quot;forensics&quot;, &quot;notice&quot;, &quot;defense&quot;,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">19</span><span class="diff-line__sym">+</span><span class="diff-line__code">                &quot;adjudication&quot;, &quot;separated_appeal&quot;]</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">20</span><span class="diff-line__sym">+</span><span class="diff-line__code">  public_audit_ledger: [&quot;revenue&quot;, &quot;royalties&quot;, &quot;stipends&quot;,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">21</span><span class="diff-line__sym">+</span><span class="diff-line__code">    &quot;bounties&quot;, &quot;diy_kits&quot;, &quot;reserves&quot;, &quot;disputes&quot;]</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">22</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">23</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.diy_hardware_kits {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">24</span><span class="diff-line__sym">+</span><span class="diff-line__code">  tracks: [&quot;esp32_peltier_plate&quot;,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">25</span><span class="diff-line__sym">+</span><span class="diff-line__code">    &quot;mouse_tracking_reward_rig&quot;, &quot;calibration_qc_jigs&quot;]</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">26</span><span class="diff-line__sym">+</span><span class="diff-line__code">  licensing: &quot;CERN-OHL v2 + OSHWA; separate safety/IACUC&quot;</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">27</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
         </div>
       </div>
       <div class="diff-rationale" id="diff-rationale">Rationale: Integrates VERITAS_ACCOUNTABILITY_ADDENDUM.md—establishing Option A splits, enforceable contractual recovery scoped by due process, open annual financial/dispute ledgers, and low-cost DIY calibration hardware kits while preserving all four open verification flags. <a href="{{ROOT}}research/#todo-verify-4">Inspect TODO(verify) #4 -&gt;</a></div>

@@ -30,6 +30,12 @@ const POLICY_VERSIONS = {
     title: 'policy/access-and-governance.spec · v0.3.0-draft -> v0.4.0-draft',
     meta: 'Draft RFC · Legal review open [TODO(verify) #4]',
     lines: [
+      { kind: 'ctx', sym: ' ', text: 'section.editorial_standard {' },
+      { kind: 'add', sym: '+', text: '  complete_story_only: true  # bans salami-slicing' },
+      { kind: 'add', sym: '+', text: '  review: "initial_triage + blind_randomized_independent"' },
+      { kind: 'add', sym: '+', text: '  scrutiny_bar: "stricter_than_legacy_high_impact"' },
+      { kind: 'add', sym: '+', text: '  incentive_tie: "zero_apc + option_a_65_15_20"' },
+      { kind: 'ctx', sym: ' ', text: '}' },
       { kind: 'ctx', sym: ' ', text: 'section.royalty_distribution {' },
       { kind: 'add', sym: '+', text: '  option_a_default: {' },
       { kind: 'add', sym: '+', text: '    first_author: 0.65, main_pi_corr: 0.15,' },

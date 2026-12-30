@@ -35,10 +35,10 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build static site
-        run: node scripts/build.mjs
+        run: npm run build
 
       - name: Verify links, anchors, assets, and draft exclusion
-        run: node scripts/verify.mjs
+        run: npm run verify
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
