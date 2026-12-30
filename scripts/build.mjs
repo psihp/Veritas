@@ -254,7 +254,7 @@ async function build() {
     const pageContent = await fs.readFile(path.join(PAGES_DIR, route.source), 'utf8');
     const navItemsHtml = renderNav(route.navKey, route.rootPrefix);
     const scriptTag = route.script
-      ? `<script type="module" src="${route.rootPrefix}assets/${route.script}"></script>`
+      ? `<script type="module" src="${route.rootPrefix}assets/${route.script}?v=0.4.1"></script>`
       : '';
 
     const head = headTpl
@@ -281,7 +281,7 @@ ${head}
     ${content}
   </main>
   ${footer}
-  <script type="module" src="${route.rootPrefix}assets/js/site-nav.js"></script>
+  <script type="module" src="${route.rootPrefix}assets/js/site-nav.js?v=0.4.1"></script>
   ${scriptTag}
 </body>
 </html>

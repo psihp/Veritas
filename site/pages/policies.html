@@ -185,7 +185,7 @@
       Scholarly conditions shift faster than static charters. Veritas governs through rotational, term-limited stewardship without permanent prestige hierarchies: every threshold change ships as a versioned diff with explicit rationale, a 60-day community Request-for-Comments (RFC) window, and archival preservation of superseded rules.
     </p>
 
-    <div class="tab-bar" role="group" aria-label="Policy edition selector">
+    <div class="tab-bar tab-bar--editions" role="group" aria-label="Policy edition selector">
       <button class="tab-btn is-active" type="button" aria-pressed="true" data-policy-ver="v04">v0.4.0-draft (Dec 2026)</button>
       <button class="tab-btn" type="button" aria-pressed="false" data-policy-ver="v03">v0.3.0-draft (Dec 2026)</button>
       <button class="tab-btn" type="button" aria-pressed="false" data-policy-ver="v02">v0.2.0-draft (Nov 2026)</button>
@@ -194,11 +194,35 @@
 
     <div class="diff-shell" id="policy-diff-viewer" aria-live="polite">
       <div class="diff-shell__header">
-        <span class="diff-shell__title" id="diff-title">Loading policy diff...</span>
-        <span class="diff-shell__meta" id="diff-meta"></span>
+        <span class="diff-shell__title" id="diff-title">policy/access-and-governance.spec &middot; v0.3.0-draft -&gt; v0.4.0-draft</span>
+        <span class="diff-shell__meta" id="diff-meta">Draft RFC &middot; Legal review open [TODO(verify) #4]</span>
       </div>
-      <div class="diff-lines" id="diff-lines"></div>
-      <div class="diff-rationale" id="diff-rationale"></div>
+      <div class="diff-lines" id="diff-lines">
+        <div class="diff-lines__track">
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">01</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.royalty_distribution {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">02</span><span class="diff-line__sym">+</span><span class="diff-line__code">  option_a_default: {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">03</span><span class="diff-line__sym">+</span><span class="diff-line__code">    first_author: 0.65, main_pi_corr: 0.15,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">04</span><span class="diff-line__sym">+</span><span class="diff-line__code">    middle_credit: 0.12, data_qa: 0.08</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">05</span><span class="diff-line__sym">+</span><span class="diff-line__code">  }</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">06</span><span class="diff-line__sym">+</span><span class="diff-line__code">  dual_role_overlap_cap: 0.70  # solo: 100% up to R_max</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">07</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">08</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.accountability_and_audits {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">09</span><span class="diff-line__sym">+</span><span class="diff-line__code">  remedies: [&quot;escrow_setoff&quot;, &quot;contractual_clawback&quot;,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">10</span><span class="diff-line__sym">+</span><span class="diff-line__code">             &quot;retraction&quot;, &quot;external_referral&quot;]</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">11</span><span class="diff-line__sym">+</span><span class="diff-line__code">  unilateral_seizure_or_prosecution: false  # legal review</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">12</span><span class="diff-line__sym">+</span><span class="diff-line__code">  due_process: [&quot;forensics&quot;, &quot;notice&quot;, &quot;defense&quot;,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">13</span><span class="diff-line__sym">+</span><span class="diff-line__code">                &quot;adjudication&quot;, &quot;separated_appeal&quot;]</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">14</span><span class="diff-line__sym">+</span><span class="diff-line__code">  public_audit_ledger: [&quot;revenue&quot;, &quot;royalties&quot;, &quot;stipends&quot;,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">15</span><span class="diff-line__sym">+</span><span class="diff-line__code">    &quot;bounties&quot;, &quot;diy_kits&quot;, &quot;reserves&quot;, &quot;disputes&quot;]</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">16</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">17</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">section.diy_hardware_kits {</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">18</span><span class="diff-line__sym">+</span><span class="diff-line__code">  tracks: [&quot;esp32_peltier_plate&quot;,</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">19</span><span class="diff-line__sym">+</span><span class="diff-line__code">    &quot;mouse_tracking_reward_rig&quot;, &quot;calibration_qc_jigs&quot;]</span></div>
+          <div class="diff-line diff-line--add"><span class="diff-line__num">20</span><span class="diff-line__sym">+</span><span class="diff-line__code">  licensing: &quot;CERN-OHL v2 + OSHWA; separate safety/IACUC&quot;</span></div>
+          <div class="diff-line diff-line--ctx"><span class="diff-line__num">21</span><span class="diff-line__sym">&nbsp;</span><span class="diff-line__code">}</span></div>
+        </div>
+      </div>
+      <div class="diff-rationale" id="diff-rationale">Rationale: Integrates VERITAS_ACCOUNTABILITY_ADDENDUM.md—establishing Option A splits, enforceable contractual recovery scoped by due process, open annual financial/dispute ledgers, and low-cost DIY calibration hardware kits while preserving all four open verification flags. <a href="{{ROOT}}research/#todo-verify-4">Inspect TODO(verify) #4 -&gt;</a></div>
     </div>
   </div>
 </section>

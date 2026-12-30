@@ -204,7 +204,8 @@ async function verify() {
       }
       internalLinksChecked += 1;
 
-      const [pathPart, hashPart] = rawUrl.split('#');
+      const [rawPathPart, hashPart] = rawUrl.split('#');
+      const pathPart = rawPathPart.split('?')[0];
       let targetFile;
       if (!pathPart) {
         targetFile = file;
