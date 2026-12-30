@@ -1,0 +1,253 @@
+<section class="page-header-band">
+  <div class="container">
+    <p class="section-rubric">
+      <span>Dossier III &middot; Verification &amp; Integrity Lab</span>
+      <span class="epistemic-tag epistemic-tag--proposal">[Technical Spec]</span>
+    </p>
+    <div class="editorial-hero__grid" style="align-items:center;">
+      <div>
+        <h1>Tamper-Evident Provenance, Automated Audit Pipelines, and Verification Bounties</h1>
+        <p class="lead">
+          Integrity cannot remain a volunteer clean-up operation after retraction. Veritas pairs cryptographic capture signatures with cross-layer watermark checks, automated statistical audits, and paid external builders—emitting an inspectable Audit Sidecar beside every manuscript.
+        </p>
+        <p class="small-note" style="margin-bottom:0;">
+          <span class="epistemic-tag epistemic-tag--benchmark">[Verified Benchmark]</span>
+          Research integrity tools grew <strong>10%</strong> in 2025 alongside <strong>11%</strong> growth in OA management systems. In STM’s 2025 member survey, <strong>73%</strong> of publishers reported encountering integrity concerns more frequently than two years earlier, while the STM Integrity Hub screened <strong>250,000+</strong> submissions per month across <strong>100+</strong> data points per article.
+        </p>
+      </div>
+      <figure class="figure-plate figure-plate--flush">
+        <img
+          src="{{ROOT}}assets/media/provenance-lab-plate.jpg"
+          alt="Copperplate-style illustration of a precision optical microscope lens intersecting concentric cryptographic seal rings and oscilloscope traces."
+          width="1024"
+          height="768"
+        >
+        <figcaption>
+          <span class="figure-caption-index">Plate 3.1</span>
+          Instrument optics bound directly to concentric cryptographic manifests and sensor waveform logs.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="pipeline-architecture">
+  <div class="container">
+    <p class="section-rubric section-rubric--forest">
+      <span>3.1 &middot; Four-Stage Integrity Pipeline</span>
+      <span class="epistemic-tag epistemic-tag--proposal">[Proposal]</span>
+    </p>
+    <h2>End-to-end verification from capture device to immutable archive</h2>
+
+    <figure class="figure-plate">
+      <div class="figure-plate__svg-wrap">
+        <svg viewBox="0 0 920 176" width="100%" role="img" aria-label="Four-stage verification pipeline: Capture and preregistered hash, cross-layer provenance and watermark check, statistical and image forensics, and append-only transparency log with bounty escrow.">
+          <defs>
+            <marker id="pipe-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,1 L9,5 L0,9 z" fill="#161D27"/>
+            </marker>
+          </defs>
+
+          <!-- Stage 1 -->
+          <rect x="16" y="24" width="198" height="122" rx="3" fill="#FDFCF9" stroke="#161D27" stroke-width="1.4"/>
+          <text x="30" y="48" class="svg-mono" font-size="9.5" font-weight="600" fill="#B43E22" letter-spacing="0.08em">STAGE 01 · CAPTURE</text>
+          <text x="30" y="74" class="svg-serif" font-size="15.5" font-weight="600" fill="#161D27">Preregistered Hash</text>
+          <text x="30" y="96" font-size="11" fill="#323B48">SHA-256 protocol digest +</text>
+          <text x="30" y="112" font-size="11" fill="#323B48">hardware-signed sensor stream</text>
+          <text x="30" y="132" class="svg-mono" font-size="9.2" fill="#636E7E">Stops post-hoc omission</text>
+
+          <line x1="214" y1="85" x2="244" y2="85" stroke="#161D27" stroke-width="1.4" marker-end="url(#pipe-arrow)"/>
+
+          <!-- Stage 2 -->
+          <rect x="248" y="24" width="198" height="122" rx="3" fill="#F1F6F4" stroke="#206556" stroke-width="1.4"/>
+          <text x="262" y="48" class="svg-mono" font-size="9.5" font-weight="600" fill="#206556" letter-spacing="0.08em">STAGE 02 · PROVENANCE</text>
+          <text x="262" y="74" class="svg-serif" font-size="15.5" font-weight="600" fill="#161D27">Cross-Layer Check</text>
+          <text x="262" y="96" font-size="11" fill="#323B48">C2PA manifest vs. pixel</text>
+          <text x="262" y="112" font-size="11" fill="#323B48">watermark clash detector</text>
+          <text x="262" y="132" class="svg-mono" font-size="9.2" fill="#206556">Flags metadata washing</text>
+
+          <line x1="446" y1="85" x2="476" y2="85" stroke="#161D27" stroke-width="1.4" marker-end="url(#pipe-arrow)"/>
+
+          <!-- Stage 3 -->
+          <rect x="480" y="24" width="198" height="122" rx="3" fill="#FAF5EC" stroke="#A06818" stroke-width="1.4"/>
+          <text x="494" y="48" class="svg-mono" font-size="9.5" font-weight="600" fill="#A06818" letter-spacing="0.08em">STAGE 03 · FORENSICS</text>
+          <text x="494" y="74" class="svg-serif" font-size="15.5" font-weight="600" fill="#161D27">Stat &amp; Image Audits</text>
+          <text x="494" y="96" font-size="11" fill="#323B48">statcheck, GRIM/SPRITE,</text>
+          <text x="494" y="112" font-size="11" fill="#323B48">clone &amp; template scans</text>
+          <text x="494" y="132" class="svg-mono" font-size="9.2" fill="#A06818">Published as open sidecar</text>
+
+          <line x1="678" y1="85" x2="708" y2="85" stroke="#161D27" stroke-width="1.4" marker-end="url(#pipe-arrow)"/>
+
+          <!-- Stage 4 -->
+          <rect x="712" y="24" width="192" height="122" rx="3" fill="#F1F4F8" stroke="#32537B" stroke-width="1.4"/>
+          <text x="726" y="48" class="svg-mono" font-size="9.5" font-weight="600" fill="#32537B" letter-spacing="0.08em">STAGE 04 · ARCHIVE</text>
+          <text x="726" y="74" class="svg-serif" font-size="15.5" font-weight="600" fill="#161D27">Transparency Log</text>
+          <text x="726" y="96" font-size="11" fill="#323B48">Append-only Merkle root +</text>
+          <text x="726" y="112" font-size="11" fill="#323B48">15%-pool bounty escrow</text>
+          <text x="726" y="132" class="svg-mono" font-size="9.2" fill="#32537B">No silent edits or deletes</text>
+        </svg>
+      </div>
+      <figcaption>
+        <span class="figure-caption-index">Figure 3.1</span>
+        Sequential verification checkpoints executed before peer review and recorded permanently in the article’s public provenance bundle. Note that absence of a watermark never proves authenticity on its own; flags route to human technical editors rather than automated rejection.
+      </figcaption>
+    </figure>
+
+    <div class="spec-grid" style="margin-top:1.75rem;">
+      <article class="spec-item">
+        <div class="spec-item__code spec-item__code--forest">Subsystem A &middot; Provenance</div>
+        <h3>Cryptographic Manifests &amp; Integrity-Clash Audits</h3>
+        <p>Standard C2PA credentials verify <em>who</em> signed metadata, not whether the underlying pixels are synthetic. Veritas cross-checks signed manifests against independent pixel-level watermark signals to catch metadata-washing pipelines where valid human-edit tags wrap AI-generated figures—and anchors revisions in an append-only Merkle transparency log so nothing is silently altered or deleted.</p>
+      </article>
+      <article class="spec-item">
+        <div class="spec-item__code spec-item__code--ochre">Subsystem B &middot; Automated Forensics</div>
+        <h3>Statistical Triangulation &amp; Paper-Mill Screens</h3>
+        <p>Pre-review containers recompute reported test statistics against <em>p</em>-values (<code>statcheck</code>-class), verify integer-mean granularity for discrete Likert/clinical counts (<code>GRIM</code> / <code>SPRITE</code>), scan multi-panel microscopy for duplicated patches, and surface tortured-phrase or boilerplate citation templates inside an auditable sidecar.</p>
+      </article>
+      <article class="spec-item">
+        <div class="spec-item__code">Subsystem C &middot; Bias Reduction</div>
+        <h3>Automated Behavioral &amp; Experimental Pipelines</h3>
+        <p>Where wet-lab or behavioral instruments support headless logging, timestamped raw event streams commit straight to immutable storage prior to analysis—curtailing manual transcription errors, observer confirmation bias, and undisclosed outlier filtering.</p>
+      </article>
+      <article class="spec-item">
+        <div class="spec-item__code spec-item__code--crimson">Subsystem D &middot; 15% Pool Allocation</div>
+        <h3>Three-Tier Builder &amp; Defect Bounty Program</h3>
+        <p>Open verification infrastructure is funded directly from the proposed 15% membership share across: (1) Open Audit Tooling Grants for reusable detectors, (2) Computational Reproducibility Review Stipends for container reruns, and (3) Verified Defect / Replication Diff Bounties awarded upon independent confirmation.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--vellum" id="sidecar-inspector">
+  <div class="container">
+    <p class="section-rubric">
+      <span>3.2 &middot; Interactive Provenance &amp; Audit Sidecar Inspector</span>
+      <span class="epistemic-tag epistemic-tag--proposal">[Synthetic Specimens]</span>
+    </p>
+    <h2>Inspect how manuscripts trigger deterministic routing</h2>
+    <p class="prose">
+      Select any synthetic submission packet below to inspect its machine-readable JSON-LD provenance manifest, individual verification check states, and resulting editorial queue decision.
+    </p>
+
+    <div class="tab-bar" role="group" aria-label="Manuscript audit specimen selector">
+      <button id="spec-btn-1" class="tab-btn is-active" type="button" aria-pressed="true" data-specimen="behavioral">
+        Specimen 01 &middot; Hardware-Signed Run
+      </button>
+      <button id="spec-btn-2" class="tab-btn" type="button" aria-pressed="false" data-specimen="microscopy">
+        Specimen 02 &middot; Metadata-Washed Figure
+      </button>
+      <button id="spec-btn-3" class="tab-btn" type="button" aria-pressed="false" data-specimen="clinical">
+        Specimen 03 &middot; Table Granularity Audit
+      </button>
+    </div>
+
+    <div class="console-panel">
+      <div class="inspector-grid">
+        <div>
+          <p class="mono-label" style="margin-bottom:0.5rem;">Stage-by-Stage Check Evaluation</p>
+          <ul class="check-list" id="specimen-checks" aria-live="polite"></ul>
+          <div class="routing-banner" id="specimen-routing">
+            <strong id="routing-decision">Loading...</strong>
+            <span id="routing-badge" class="status-badge status-badge--pass">PASS</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="mono-label" style="margin-bottom:0.5rem;">Veritas Audit Sidecar (JSON-LD Manifest)</p>
+          <pre class="json-readout" id="specimen-json"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="diy-lab-kits">
+  <div class="container">
+    <p class="section-rubric section-rubric--forest">
+      <span>3.3 &middot; DIY Scientific Hardware &amp; Calibration Kits</span>
+      <span class="epistemic-tag epistemic-tag--proposal">[Proposal · Planning Specs]</span>
+    </p>
+    <h2>Open bench instruments lower verification costs &amp; anchor provenance at capture</h2>
+    <p class="prose">
+      Commercial laboratory rigs lock raw sensor logs inside proprietary silos and price out smaller institutions. Drawing from the 15% Verification &amp; DIY Hardware pool allocation, Veritas funds modular assembly and calibration kits so lab technicians can construct, validate, and audit core bench apparatuses at a fraction of commercial cost—emitting timestamped, tamper-evident event streams directly into the publication sidecar.
+    </p>
+
+    <figure class="figure-plate">
+      <div class="figure-plate__svg-wrap">
+        <svg viewBox="0 0 920 156" width="100%" role="img" aria-label="DIY hardware and calibration architecture linking bench assay hardware, closed-loop sensing and traceable calibration jigs, open firmware event logs, and separated electrical and animal-welfare safety sign-offs.">
+          <defs>
+            <marker id="hw-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,1 L9,5 L0,9 z" fill="#161D27"/>
+            </marker>
+          </defs>
+
+          <rect x="16" y="22" width="198" height="108" rx="3" fill="#FDFCF9" stroke="#161D27" stroke-width="1.4"/>
+          <text x="30" y="45" class="svg-mono" font-size="9.3" font-weight="600" fill="#B43E22" letter-spacing="0.06em">TRACK 01–02 · ASSAY RIG</text>
+          <text x="30" y="70" class="svg-serif" font-size="14.5" font-weight="600" fill="#161D27">Bench Hardware</text>
+          <text x="30" y="91" font-size="10.6" fill="#323B48">ESP32 + Peltier plates,</text>
+          <text x="30" y="106" font-size="10.6" fill="#323B48">tracking &amp; reward modules</text>
+
+          <line x1="214" y1="76" x2="244" y2="76" stroke="#161D27" stroke-width="1.4" marker-start="url(#hw-arrow)" marker-end="url(#hw-arrow)"/>
+
+          <rect x="248" y="22" width="198" height="108" rx="3" fill="#F1F6F4" stroke="#206556" stroke-width="1.4"/>
+          <text x="262" y="45" class="svg-mono" font-size="9.3" font-weight="600" fill="#206556" letter-spacing="0.06em">TRACK 03 · CALIBRATION</text>
+          <text x="262" y="70" class="svg-serif" font-size="14.5" font-weight="600" fill="#161D27">Reference QC Jigs</text>
+          <text x="262" y="91" font-size="10.6" fill="#323B48">RTD probes, latency diode</text>
+          <text x="262" y="106" font-size="10.6" fill="#323B48">&amp; repeatability test jigs</text>
+
+          <line x1="446" y1="76" x2="476" y2="76" stroke="#161D27" stroke-width="1.4" marker-end="url(#hw-arrow)"/>
+
+          <rect x="480" y="22" width="198" height="108" rx="3" fill="#F1F4F8" stroke="#32537B" stroke-width="1.4"/>
+          <text x="494" y="45" class="svg-mono" font-size="9.3" font-weight="600" fill="#32537B" letter-spacing="0.06em">OPEN FIRMWARE LOG</text>
+          <text x="494" y="70" class="svg-serif" font-size="14.5" font-weight="600" fill="#161D27">Signed Event Stream</text>
+          <text x="494" y="91" font-size="10.6" fill="#323B48">CERN-OHL v2 schematics,</text>
+          <text x="494" y="106" font-size="10.6" fill="#323B48">BOMs &amp; hash-chained logs</text>
+
+          <line x1="678" y1="76" x2="708" y2="76" stroke="#161D27" stroke-width="1.4" marker-end="url(#hw-arrow)"/>
+
+          <rect x="712" y="22" width="192" height="108" rx="3" fill="#FAF5EC" stroke="#A06818" stroke-width="1.4"/>
+          <text x="726" y="45" class="svg-mono" font-size="9.3" font-weight="600" fill="#A06818" letter-spacing="0.06em">COMPLIANCE GATE</text>
+          <text x="726" y="70" class="svg-serif" font-size="14.5" font-weight="600" fill="#161D27">Safety &amp; Ethics</text>
+          <text x="726" y="91" font-size="10.6" fill="#323B48">Separated electrical &amp;</text>
+          <text x="726" y="106" font-size="10.6" fill="#323B48">animal-welfare sign-offs</text>
+        </svg>
+      </div>
+      <figcaption>
+        <span class="figure-caption-index">Figure 3.2</span>
+        Target open-hardware bench workflow linking reproducible DIY instruments, pre-run calibration jigs, and independent safety/welfare sign-offs prior to publishing.
+      </figcaption>
+    </figure>
+
+    <div class="tab-bar" id="kit-tabs" role="group" aria-label="DIY hardware kit track selector" style="margin-top:1.5rem;">
+      <button id="kit-btn-thermal" class="tab-btn is-active" type="button" aria-pressed="true" data-kit="thermal">
+        Track 01 &middot; ESP32 + Peltier Thermal Plate
+      </button>
+      <button id="kit-btn-behavioral" class="tab-btn" type="button" aria-pressed="false" data-kit="behavioral">
+        Track 02 &middot; Mouse-Tracking &amp; Reward Rig
+      </button>
+      <button id="kit-btn-calibration" class="tab-btn" type="button" aria-pressed="false" data-kit="calibration">
+        Track 03 &middot; Calibration &amp; QC Test Jigs
+      </button>
+    </div>
+
+    <div class="console-panel" aria-live="polite">
+      <div class="inspector-grid">
+        <div>
+          <p class="mono-label" id="kit-rubric" style="margin-bottom:0.35rem;">Track 01 · Planning Spec [Proposal]</p>
+          <h3 id="kit-title" style="margin-bottom:0.5rem;">Loading kit specification...</h3>
+          <p id="kit-summary" class="prose" style="margin-bottom:0.85rem;"></p>
+          <p class="small-note" id="kit-license" style="margin-bottom:0;"></p>
+        </div>
+        <div>
+          <p class="mono-label" style="margin-bottom:0.5rem;">Core Components &amp; Sign-Off Checks</p>
+          <ul class="check-list" id="kit-components"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial-note">
+      <span class="editorial-note__label">Licensing, Safety &amp; Repository Boundary &middot; <span class="epistemic-tag epistemic-tag--verify">[TODO(verify) #4]</span></span>
+      Hardware schematics, BOMs, and firmware are planned for release under <strong>CERN-OHL v2</strong> variants (<code>-P</code> / <code>-W</code> / <code>-S</code>) following <strong>OSHWA</strong> open-hardware documentation practices—subject to legal-counsel review (<a href="{{ROOT}}research/#todo-verify-4">TODO(verify) #4</a>). Electrical/thermal safety certification and institutional animal-welfare (IACUC or regional equivalent) sign-offs remain strictly separate prerequisites before bench use. Unrelated lab-analysis scripts and automation tools remain outside and untouched by the Veritas site.
+    </div>
+  </div>
+</section>

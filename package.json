@@ -1,0 +1,12 @@
+{
+  "name": "veritas-monograph",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Veritas — exploratory zero-APC scientific publishing architecture and integrity specification",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "check": "node scripts/build.mjs && node scripts/verify.mjs"
+  }
+}
