@@ -4,9 +4,14 @@
   "private": true,
   "type": "module",
   "description": "Veritas — exploratory zero-APC scientific publishing architecture and integrity specification",
+  "params": {
+    "cloudflareToken": "b74b4439e5b9437fb540db0969140664"
+  },
   "scripts": {
     "build": "node scripts/build.mjs && node site/postbuild.mjs",
+    "build:prod": "NODE_ENV=production npm run build",
     "verify": "node scripts/verify.mjs",
-    "check": "npm run build && npm run verify"
+    "check": "npm run build && npm run verify",
+    "check:prod": "NODE_ENV=production npm run check"
   }
 }

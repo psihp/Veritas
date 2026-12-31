@@ -175,7 +175,12 @@ async function writeRedirectPage() {
   await fs.writeFile(path.join(redirectDir, 'index.html'), html, 'utf8');
 }
 
-async function writeNotFoundPage() {
+const IS_PRODUCTION =
+  process.env.NODE_ENV === 'production' ||
+  process.env.VERITAS_ENV === 'production' ||
+  process.argv.includes('--production');
+
+async function writeNotFoundPage(analyticsTag = '') {
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -229,7 +234,7 @@ async function writeNotFoundPage() {
       <a href="/Veritas/verification/">Verification &amp; DIY Kits</a>
       <a href="/Veritas/research/">Research &amp; Proposals</a>
     </nav>
-  </main>
+  </main>${analyticsTag}
 </body>
 </html>
 `;
@@ -242,11 +247,21 @@ async function build() {
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await fs.mkdir(DIST_DIR, { recursive: true });
 
-  const [headTpl, headerTpl, footerTpl] = await Promise.all([
+  const [pkgRaw, headTpl, headerTpl, footerTpl, cloudflareTpl] = await Promise.all([
+    fs.readFile(path.join(ROOT_DIR, 'package.json'), 'utf8'),
     fs.readFile(path.join(PARTIALS_DIR, 'head.html'), 'utf8'),
     fs.readFile(path.join(PARTIALS_DIR, 'header.html'), 'utf8'),
-    fs.readFile(path.join(PARTIALS_DIR, 'footer.html'), 'utf8')
+    fs.readFile(path.join(PARTIALS_DIR, 'footer.html'), 'utf8'),
+    fs.readFile(path.join(PARTIALS_DIR, 'cloudflare-analytics.html'), 'utf8')
   ]);
+  const pkg = JSON.parse(pkgRaw);
+  const cloudflareToken = String(
+    process.env.CLOUDFLARE_ANALYTICS_TOKEN ?? pkg.params?.cloudflareToken ?? ''
+  ).trim();
+  const analyticsTag =
+    IS_PRODUCTION && cloudflareToken
+      ? `\n  ${cloudflareTpl.trim().replaceAll('{{CLOUDFLARE_TOKEN}}', escapeAttr(cloudflareToken))}`
+      : '';
 
   await copyDir(ASSETS_DIR, path.join(DIST_DIR, 'assets'));
 
@@ -282,7 +297,7 @@ ${head}
   </main>
   ${footer}
   <script type="module" src="${route.rootPrefix}assets/js/site-nav.js?v=0.4.1"></script>
-  ${scriptTag}
+  ${scriptTag}${analyticsTag}
 </body>
 </html>
 `;
@@ -293,7 +308,7 @@ ${head}
   }
 
   await writeRedirectPage();
-  await writeNotFoundPage();
+  await writeNotFoundPage(analyticsTag);
   await fs.writeFile(path.join(DIST_DIR, '.nojekyll'), '', 'utf8');
 
   const elapsed = (performance.now() - start).toFixed(1);

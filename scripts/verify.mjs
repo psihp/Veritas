@@ -319,6 +319,51 @@ async function verify() {
     fail('legacy finances-and-model/ redirect target missing');
   }
 
+  // 10. Cloudflare Web Analytics guard
+  const analyticsPartialPath = path.join(ROOT_DIR, 'site', 'partials', 'cloudflare-analytics.html');
+  if (await exists(analyticsPartialPath)) {
+    pass('partial exists: site/partials/cloudflare-analytics.html');
+  } else {
+    fail('missing partial: site/partials/cloudflare-analytics.html');
+  }
+  const pkg = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'package.json'), 'utf8'));
+  const cloudflareToken = String(
+    process.env.CLOUDFLARE_ANALYTICS_TOKEN ?? pkg.params?.cloudflareToken ?? ''
+  ).trim();
+  const isProduction =
+    process.env.NODE_ENV === 'production' ||
+    process.env.VERITAS_ENV === 'production' ||
+    process.argv.includes('--production');
+  const expectedSnippet = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "${cloudflareToken}"}'></script><!-- End Cloudflare Web Analytics -->`;
+
+  if (isProduction && cloudflareToken) {
+    for (const rel of [...MAIN_PAGES, '404.html']) {
+      const content = htmlCache.get(path.join(DIST_DIR, rel)) || '';
+      const beforeBody = content.includes(`${expectedSnippet}\n</body>`);
+      if (beforeBody) {
+        pass(`production beacon present before </body>: dist/${rel}`);
+      } else {
+        fail(`production beacon missing or misplaced in dist/${rel}`);
+      }
+    }
+    if (!redirectHtml.includes('static.cloudflareinsights.com/beacon.min.js')) {
+      pass('legacy redirect page omits beacon to avoid double-counting');
+    } else {
+      fail('legacy redirect page should omit Cloudflare beacon');
+    }
+  } else {
+    let leakedFiles = 0;
+    for (const [file, content] of htmlCache.entries()) {
+      if (content.includes('static.cloudflareinsights.com/beacon.min.js')) {
+        leakedFiles += 1;
+        fail(`beacon leaked into non-production/empty-token build: dist/${path.relative(DIST_DIR, file)}`);
+      }
+    }
+    if (leakedFiles === 0) {
+      pass(`beacon omitted across all ${htmlFiles.length} HTML files (isProduction=${isProduction}, hasToken=${Boolean(cloudflareToken)})`);
+    }
+  }
+
   console.log('---------------------------------');
   console.log(`Summary: ${checksPassed} passed, ${errors.length} failed.`);
   if (errors.length > 0) {
